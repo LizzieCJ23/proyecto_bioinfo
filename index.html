@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>ANÁLISIS FORENSE - ESTUDIANTE</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Estilo */
+        
+        body {
+            background-color: #0b0c10;
+            color: #c5c6c7;
+            font-family: 'Roboto Mono', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* La caja principal */
+        .container {
+            width: 800px;
+            background: rgba(31, 40, 51, 0.95);
+            
+            border: 2px solid #45a29e;
+            padding: 30px;
+            
+            box-shadow: 0 0 20px rgba(102, 252, 241, 0.1);
+        }
+
+        h1 {
+            color: #66fcf1;
+            text-align: center;
+            border-bottom: 1px dashed #45a29e;
+            padding-bottom: 10px;
+        }
+
+        /* Caja para subir archivos */
+        
+        .upload-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr; 
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .upload-box {
+            border: 2px dashed #555;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Efecto cuando pasa el puntero */
+        .upload-box:hover {
+            border-color: #66fcf1; 
+            background: rgba(102, 252, 241, 0.05); 
+        }
+
+        label {
+            cursor: pointer; 
+            display: block;
+            font-size: 12px;
+            color: #66fcf1;
+            margin-bottom: 5px;
+        }
+
+        /* Ocultar el boton feo de Examinar */
+        input[type="file"] {
+            display: none;
+        }
+
+        .file-name {
+            font-size: 11px;
+            color: white;
+            margin-top: 5px;
+            display: block;
+        }
+
+        /* Botón Enviar */
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 15px;
+            background: #45a29e;
+            border: none;
+            font-weight: bold;
+            font-family: 'Roboto Mono', monospace;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #66fcf1; 
+            box-shadow: 0 0 15px #66fcf1; 
+        }
+
+        /* Resultados */
+        .result-section {
+            margin-top: 30px;
+            background: black;
+            padding: 20px;
+            border-left: 5px solid #66fcf1;
+        }
+
+        .match-score {
+            font-size: 30px;
+            font-weight: bold;
+            color: #66fcf1;
+        }
+
+        .verdict-guilty { color: #ff4b5c; } 
+        .verdict-innocent { color: #2ecc71; } 
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>>> ANÁLISIS FORENSE PROFESIONAL <<</h1>
+        <p style="text-align: center; font-size: 12px;">SISTEMA DE COMPARACIÓN DE ADN </p>
+
+        <form method="POST" enctype="multipart/form-data">
+            
+            <div class="upload-grid">
+                
+                <div class="upload-box">
+                    <label for="input-evidencia">[+] SUBIR EVIDENCIA (ESCENA)</label>
+                    <input id="input-evidencia" type="file" name="archivo_evidencia" onchange="mostrarNombre(this, 'name-evidencia')">
+                    <span id="name-evidencia" class="file-name">Ningún archivo seleccionado</span>
+                </div>
+
+                <div class="upload-box">
+                    <label for="input-sospechoso">[+] SUBIR MUESTRA SOSPECHOSO</label>
+                    <input id="input-sospechoso" type="file" name="archivo_sospechoso" onchange="mostrarNombre(this, 'name-sospechoso')">
+                    <span id="name-sospechoso" class="file-name">Ningún archivo seleccionado</span>
+                </div>
+
+            </div>
+
+            <button type="submit">INICIAR COMPARACIÓN</button>
+        </form>
+
+        {% if error %}
+            <p style="color: #ff4b5c; text-align: center;">ERROR: {{ error }}</p>
+        {% endif %}
+
+        {% if datos %}
+        <div class="result-section">
+            <div style="font-size: 12px; color: #777; margin-bottom: 10px;">REPORTE GENERADO:</div>
+            
+            <p>COMPARANDO: {{ datos.nombre_evidencia }} vs {{ datos.nombre_sospechoso }}</p>
+            
+            <p>COINCIDENCIA:</p>
+            <div class="match-score">{{ datos.match }}%</div>
+            
+            <p style="margin-top: 20px; font-weight: bold;">
+                VEREDICTO: 
+                {% if datos.match == 100.0 %}
+                    <span class="verdict-guilty">{{ datos.veredicto }}</span>
+                {% else %}
+                    <span class="verdict-innocent">{{ datos.veredicto }}</span>
+                {% endif %}
+            </p>
+        </div>
+        {% endif %}
+
+    </div>
+
+    <script>
+        function mostrarNombre(input, spanId) {
+            // Para que cambie cuando se suba al archivo
+            var span = document.getElementById(spanId);
+            span.innerText = ">> ARCHIVO: " + input.files[0].name;
+            span.style.color = "#66fcf1";
+        }
+    </script>
+
+</body>
+</html>
